@@ -50,7 +50,8 @@
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
     .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
     .map { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-    h3.sec { margin: 22px 0 10px; font-size: 15px; }
+    .ttl { display: block; font-size: 18px; font-weight: 700; margin: 0 0 10px; }
+    h3.sec { margin: 22px 0 10px; font-size: 18px; }
   </style>
 </head>
 <body class="light">
@@ -83,7 +84,7 @@
     <div class="layout">
       <div class="phone">
         <div class="hd"><span>Example pharmacy · Cotonou</span><span id="clock">12:40</span></div>
-        <strong>Your panels today</strong>
+        <h3 class="ttl" style="margin:0">Your panels today</h3>
         <div class="sms" id="sms"></div>
         <div class="panels" id="panels" style="margin-top:10px"></div>
         <h3 class="sec">What stays on</h3>
@@ -98,7 +99,7 @@
           <div class="kpi"><div class="v" id="kBatt">78%</div><div class="l">battery</div></div>
         </div>
         <div class="card">
-          <strong>Energy produced vs used, last 7 days</strong>
+          <h3 class="ttl">Energy produced vs used, last 7 days</h3>
           <svg id="chart" viewBox="0 0 640 240" class="map" style="border:0;margin-top:10px"></svg>
           <p class="small muted" style="margin:6px 0 0"><span class="dot" style="background:#F2B705"></span>Produced <span class="dot" style="background:#3C8D83;margin-left:14px"></span>Used</p>
         </div>
@@ -116,7 +117,7 @@
     </div>
     <div class="layout" style="grid-template-columns: 1fr 1fr">
       <div class="card">
-        <strong>Interventions, ranked by urgency</strong>
+        <h3 class="ttl">Interventions, ranked by urgency</h3>
         <table style="margin-top:10px">
           <thead><tr><th>Site</th><th>Issue</th><th>Status</th></tr></thead>
           <tbody id="sites"></tbody>
@@ -140,7 +141,7 @@
       <div class="kpi"><div class="v" id="tAlerts">0</div><div class="l">open alerts</div></div>
     </div>
     <div class="card">
-      <strong>Alert log</strong>
+      <h3 class="ttl">Alert log</h3>
       <table style="margin-top:10px">
         <thead><tr><th>Time</th><th>System</th><th>Event</th><th>Sent to</th></tr></thead>
         <tbody id="log"></tbody>
