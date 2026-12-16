@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mimamori Sun · Dashboard prototype</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23d9640f'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23062F2B'/><circle cx='50' cy='50' r='24' fill='%23F2B705'/></svg>">
   <link rel="stylesheet" href="../assets/style.css">
   <style>
-    body { background: #f4f2ee; }
-    .bar { background: #1d2433; color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; }
+    body { font-size: 16px; }
+    .bar { background: var(--night); color: var(--sun-light); font-size: 13px; text-align: center; padding: 8px 16px; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 24px 0 18px; }
     .tabs { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
     .tabs button { border: 0; background: transparent; padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
@@ -19,9 +19,9 @@
     @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
     /* Phone */
-    .phone { background: #fff; border: 10px solid #1d2433; border-radius: 34px; padding: 18px 16px; min-height: 620px; }
+    .phone { background: #fff; border: 10px solid var(--night); border-radius: 34px; padding: 18px 16px; min-height: 620px; }
     .phone .hd { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-    .sms { background: #eef1f6; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; margin: 10px 0 14px; display: none; }
+    .sms { background: var(--mist); border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; margin: 10px 0 14px; display: none; }
     .sms.show { display: block; animation: pop .35s ease; }
     @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -35,7 +35,7 @@
     .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .pill.on { background: #e3f3ea; color: var(--ok); }
     .pill.off { background: #f1eeee; color: #8a8a8a; }
-    .pill.ess { background: var(--sun-soft); color: var(--sun); margin-left: 6px; }
+    .pill.ess { background: #FFF1C2; color: #7A5C00; margin-left: 6px; }
 
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -45,7 +45,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
     td { padding: 10px; border-bottom: 1px solid var(--line); }
-    tr.sel td { background: var(--sun-soft); }
+    tr.sel td { background: #FFF6D6; }
     tbody tr { cursor: pointer; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
     .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
@@ -53,7 +53,7 @@
     h3.sec { margin: 22px 0 10px; font-size: 15px; }
   </style>
 </head>
-<body>
+<body class="light">
 
 <div class="bar">Illustrative prototype · all sites, names and figures are example data, not real customers</div>
 
@@ -100,7 +100,7 @@
         <div class="card">
           <strong>Energy produced vs used, last 7 days</strong>
           <svg id="chart" viewBox="0 0 640 240" class="map" style="border:0;margin-top:10px"></svg>
-          <p class="small muted" style="margin:6px 0 0"><span class="dot" style="background:var(--sun)"></span>Produced <span class="dot" style="background:#9aa3b2;margin-left:14px"></span>Used</p>
+          <p class="small muted" style="margin:6px 0 0"><span class="dot" style="background:#F2B705"></span>Produced <span class="dot" style="background:#3C8D83;margin-left:14px"></span>Used</p>
         </div>
       </div>
     </div>
@@ -220,8 +220,8 @@ function drawChart(todayTotal) {
   days.forEach((d, i) => {
     const cx = x0 + 20 + i * 84;
     const hp = (prod[i] / max) * h, hu = (used[i] / max) * h;
-    s += `<rect x="${cx}" y="${10 + h - hp}" width="26" height="${hp}" rx="4" fill="${i === 6 && state.fault ? "#c4342d" : "#d9640f"}"/>`;
-    s += `<rect x="${cx + 30}" y="${10 + h - hu}" width="26" height="${hu}" rx="4" fill="#9aa3b2"/>`;
+    s += `<rect x="${cx}" y="${10 + h - hp}" width="26" height="${hp}" rx="4" fill="${i === 6 && state.fault ? "#E5534B" : "#F2B705"}"/>`;
+    s += `<rect x="${cx + 30}" y="${10 + h - hu}" width="26" height="${hu}" rx="4" fill="#3C8D83"/>`;
     s += `<text x="${cx + 28}" y="${h + 30}" font-size="12" text-anchor="middle" fill="#5b6475">${d}</text>`;
   });
   document.getElementById("chart").innerHTML = s;
@@ -235,13 +235,13 @@ function renderInstaller() {
   document.getElementById("iUrgent").textContent = list.filter(s => s.status === "bad").length;
   document.getElementById("iWatch").textContent = list.filter(s => s.status === "warn").length;
 
-  const col = { ok: "#2f8f5b", warn: "#c98a06", bad: "#c4342d" };
-  let m = `<text x="16" y="24" font-size="13" font-weight="700" fill="#1d2433">Client sites · Benin (schematic)</text>
-    <path d="M150 40 L250 30 L290 60 L275 140 L285 250 L265 275 L160 275 L150 200 L135 120 Z" fill="#f6f3ee" stroke="#d9d3c9"/>`;
+  const col = { ok: "#3FB27F", warn: "#F2B705", bad: "#E5534B" };
+  let m = `<text x="16" y="24" font-size="13" font-weight="700" fill="#062F2B">Client sites · Benin (schematic)</text>
+    <path d="M150 40 L250 30 L290 60 L275 140 L285 250 L265 275 L160 275 L150 200 L135 120 Z" fill="#E8F1EF" stroke="#B5CCC7"/>`;
   list.forEach(s => {
     const r = s.i === selected ? 9 : 6;
     m += `<circle cx="${s.x}" cy="${s.y}" r="${r}" fill="${col[s.status]}" stroke="#fff" stroke-width="2"/>`;
-    if (s.status !== "ok" || s.i === selected) m += `<text x="${s.x + 12}" y="${s.y + 4}" font-size="11" fill="#1d2433">${s.city}</text>`;
+    if (s.status !== "ok" || s.i === selected) m += `<text x="${s.x + 12}" y="${s.y + 4}" font-size="11" fill="#062F2B">${s.city}</text>`;
   });
   document.getElementById("map").innerHTML = m;
 

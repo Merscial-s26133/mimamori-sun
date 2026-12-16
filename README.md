@@ -8,15 +8,27 @@ Mimamori Sun monitors each solar panel of a home, shop or clinic, keeps essentia
 
 | Path | Content |
 |---|---|
-| [`index.html`](index.html) | Showcase site: problem, solution, market, business model, roadmap, team |
+| [`index.html`](index.html) | Showcase site, rebuilt from the KIEC 2026 deck (v7): story, problem, solution, hardware in 3D, software, prototype, market, model, roadmap, team |
+| [`assets/hardware3d.js`](assets/hardware3d.js) | Interactive 3D models of the Panel Hub and the Load Manager (three.js) |
+| [`assets/img/`](assets/img/) | Images and illustrations from the deck |
 | [`dashboard/`](dashboard/) | Interactive prototype of the three dashboards (owner, installer, Mimamori Sun team) |
-| [`assets/style.css`](assets/style.css) | Shared styles |
+| [`assets/style.css`](assets/style.css) | Shared styles, using the deck palette (#062F2B, #0E4540, #1F5C55, #3C8D83, #B5CCC7, #E8F1EF, #F2B705) |
 
 The dashboard prototype uses **example data only**. Click "Simulate a fault on Panel 4" to see one fault travel through the three views: the owner gets an SMS and keeps the fridge on, the installer sees the site at the top of the list, and the team console logs the alert.
 
+## Hardware in 3D
+
+The two devices are modelled in code with three.js, from the deck renders: yellow lid, dark base, MC4 inputs and antenna on the Panel Hub, display, relays and 2G modem on the Load Manager. Visitors can rotate, zoom, open each unit to see the board, and download it as a `.glb` file. Links can open a given view:
+
+- `?model=lm` opens on the Load Manager
+- `?open=1` shows the unit opened
+- `?spin=0` stops the auto-rotation
+
+The models are design concepts, not engineering drawings.
+
 ## Run locally
 
-The site is static HTML, CSS and JavaScript, with no build step. Open `index.html` in a browser, or serve the folder:
+The site is static HTML, CSS and JavaScript, with no build step. The 3D viewer loads three.js from a CDN and uses ES modules, so serve the folder rather than opening the file directly:
 
 ```bash
 npx serve .
