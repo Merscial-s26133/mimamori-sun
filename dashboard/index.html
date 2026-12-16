@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mimamori Sun · Dashboard prototype</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23d9640f'/></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    body { background: #f4f2ee; }
+    .bar { background: #1d2433; color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 24px 0 18px; }
+    .tabs { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+    .tabs button { border: 0; background: transparent; padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .tabs button.on { background: var(--ink); color: #fff; }
+    .view { display: none; }
+    .view.on { display: block; }
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+    /* Phone */
+    .phone { background: #fff; border: 10px solid #1d2433; border-radius: 34px; padding: 18px 16px; min-height: 620px; }
+    .phone .hd { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .sms { background: #eef1f6; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; margin: 10px 0 14px; display: none; }
+    .sms.show { display: block; animation: pop .35s ease; }
+    @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .panel { border-radius: 8px; padding: 10px 4px; text-align: center; font-size: 12px; color: #fff; background: var(--ok); transition: background .3s; }
+    .panel b { display: block; font-size: 15px; }
+    .panel.bad { background: var(--bad); }
+    .panel.warn { background: var(--warn); }
+
+    .load { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .pill.on { background: #e3f3ea; color: var(--ok); }
+    .pill.off { background: #f1eeee; color: #8a8a8a; }
+    .pill.ess { background: var(--sun-soft); color: var(--sun); margin-left: 6px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .kpi .v { font-size: 26px; font-weight: 800; }
+    .kpi .l { font-size: 12px; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px; border-bottom: 1px solid var(--line); }
+    tr.sel td { background: var(--sun-soft); }
+    tbody tr { cursor: pointer; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+    .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
+    .map { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    h3.sec { margin: 22px 0 10px; font-size: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="bar">Illustrative prototype · all sites, names and figures are example data, not real customers</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">MIMAMORI <span>SUN</span></a>
+    <span class="muted small">One fault, three views</span>
+    <a class="btn ghost" href="../">Back to the site</a>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:60px">
+  <div class="controls">
+    <div class="tabs" role="tablist">
+      <button class="on" data-view="owner">Owner</button>
+      <button data-view="installer">Installer</button>
+      <button data-view="team">Mimamori Sun team</button>
+    </div>
+    <div>
+      <button class="btn" id="fault">Simulate a fault on Panel 4</button>
+      <button class="btn ghost" id="reset">Reset</button>
+    </div>
+  </div>
+
+  <!-- OWNER -->
+  <div class="view on" id="v-owner">
+    <div class="layout">
+      <div class="phone">
+        <div class="hd"><span>Example pharmacy · Cotonou</span><span id="clock">12:40</span></div>
+        <strong>Your panels today</strong>
+        <div class="sms" id="sms"></div>
+        <div class="panels" id="panels" style="margin-top:10px"></div>
+        <h3 class="sec">What stays on</h3>
+        <div id="loads"></div>
+        <p class="small muted" id="ownerNote" style="margin-top:12px">All panels healthy. Everything is on.</p>
+      </div>
+      <div>
+        <div class="kpis">
+          <div class="kpi"><div class="v" id="kToday">0</div><div class="l">kWh produced today</div></div>
+          <div class="kpi"><div class="v" id="kUsed">0</div><div class="l">kWh used today</div></div>
+          <div class="kpi"><div class="v" id="kHealth">8 / 8</div><div class="l">panels healthy</div></div>
+          <div class="kpi"><div class="v" id="kBatt">78%</div><div class="l">battery</div></div>
+        </div>
+        <div class="card">
+          <strong>Energy produced vs used, last 7 days</strong>
+          <svg id="chart" viewBox="0 0 640 240" class="map" style="border:0;margin-top:10px"></svg>
+          <p class="small muted" style="margin:6px 0 0"><span class="dot" style="background:var(--sun)"></span>Produced <span class="dot" style="background:#9aa3b2;margin-left:14px"></span>Used</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALLER -->
+  <div class="view" id="v-installer">
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="iSites">6</div><div class="l">client sites</div></div>
+      <div class="kpi"><div class="v" id="iUrgent">0</div><div class="l">urgent interventions</div></div>
+      <div class="kpi"><div class="v" id="iWatch">1</div><div class="l">to watch</div></div>
+      <div class="kpi"><div class="v">2.1 days</div><div class="l">average time to repair (example)</div></div>
+    </div>
+    <div class="layout" style="grid-template-columns: 1fr 1fr">
+      <div class="card">
+        <strong>Interventions, ranked by urgency</strong>
+        <table style="margin-top:10px">
+          <thead><tr><th>Site</th><th>Issue</th><th>Status</th></tr></thead>
+          <tbody id="sites"></tbody>
+        </table>
+      </div>
+      <div>
+        <svg id="map" class="map" viewBox="0 0 400 300"></svg>
+        <div class="card" style="margin-top:14px" id="siteDetail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="view" id="v-team">
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="tOnline">40 / 40</div><div class="l">systems online</div></div>
+      <div class="kpi"><div class="v">99.2%</div><div class="l">uptime, 30 days</div></div>
+      <div class="kpi"><div class="v">40</div><div class="l">active subscriptions</div></div>
+      <div class="kpi"><div class="v">¥5,200</div><div class="l">installer shares this month (10%)</div></div>
+      <div class="kpi"><div class="v">91%</div><div class="l">forecast accuracy, 7 days</div></div>
+      <div class="kpi"><div class="v" id="tAlerts">0</div><div class="l">open alerts</div></div>
+    </div>
+    <div class="card">
+      <strong>Alert log</strong>
+      <table style="margin-top:10px">
+        <thead><tr><th>Time</th><th>System</th><th>Event</th><th>Sent to</th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+    <p class="notice">Year-1 planning case: 40 systems. Subscription ¥1,300 a month, installer share 10%. Only consented, anonymized data would ever be shared with partners.</p>
+  </div>
+</main>
+
+<script>
+const state = { fault: false };
+const PANEL_W = 400; // rated watts per panel (example)
+
+const panelOutput = () => Array.from({ length: 8 }, (_, i) => {
+  const base = [312, 305, 318, 309, 300, 315, 307, 311][i];
+  return state.fault && i === 3 ? 96 : base;
+});
+
+const loads = [
+  { name: "Medicine fridge", ess: true },
+  { name: "Lights", ess: true },
+  { name: "Phone charging", ess: false },
+  { name: "Ceiling fan", ess: false },
+  { name: "TV / radio", ess: false },
+];
+
+const sitesBase = [
+  { name: "Example pharmacy", city: "Cotonou", x: 205, y: 262, status: "ok", issue: "No issue" },
+  { name: "Example clinic", city: "Porto-Novo", x: 262, y: 252, status: "warn", issue: "Panel 2 dusty, output −12%" },
+  { name: "Example shop", city: "Abomey-Calavi", x: 196, y: 244, status: "ok", issue: "No issue" },
+  { name: "Example school", city: "Bohicon", x: 186, y: 182, status: "ok", issue: "No issue" },
+  { name: "Example office", city: "Ouidah", x: 168, y: 266, status: "ok", issue: "No issue" },
+  { name: "Example shop", city: "Parakou", x: 236, y: 70, status: "ok", issue: "No issue" },
+];
+let selected = 0;
+
+function sites() {
+  const list = sitesBase.map(s => ({ ...s }));
+  if (state.fault) { list[0].status = "bad"; list[0].issue = "Panel 4 output −69%: hot spot or shading"; }
+  const rank = { bad: 0, warn: 1, ok: 2 };
+  return list.map((s, i) => ({ ...s, i })).sort((a, b) => rank[a.status] - rank[b.status]);
+}
+
+function renderOwner() {
+  const out = panelOutput();
+  document.getElementById("panels").innerHTML = out.map((w, i) =>
+    `<div class="panel ${w < 200 ? "bad" : ""}">P${i + 1}<b>${w} W</b></div>`).join("");
+  const shed = state.fault;
+  document.getElementById("loads").innerHTML = loads.map(l => {
+    const on = l.ess || !shed;
+    return `<div class="load"><span>${l.name}${l.ess ? '<span class="pill ess">essential</span>' : ""}</span><span class="pill ${on ? "on" : "off"}">${on ? "ON" : "PAUSED"}</span></div>`;
+  }).join("");
+  const sms = document.getElementById("sms");
+  sms.className = "sms" + (state.fault ? " show" : "");
+  sms.textContent = "Mimamori Sun: Panel 4 is producing 69% less than the others. Your installer has been notified. The fridge and lights stay on.";
+  document.getElementById("ownerNote").textContent = state.fault
+    ? "Forecast: less energy this evening. Non-essential loads are paused to protect the fridge."
+    : "All panels healthy. Everything is on.";
+  const total = out.reduce((a, b) => a + b, 0);
+  document.getElementById("kToday").textContent = (total * 5.2 / 1000).toFixed(1);
+  document.getElementById("kUsed").textContent = state.fault ? "9.4" : "11.8";
+  document.getElementById("kHealth").textContent = `${out.filter(w => w >= 200).length} / 8`;
+  document.getElementById("kBatt").textContent = state.fault ? "64%" : "78%";
+  drawChart(total);
+}
+
+function drawChart(todayTotal) {
+  const prod = [12.1, 12.8, 11.6, 12.9, 13.1, 12.4, +(todayTotal * 5.2 / 1000).toFixed(1)];
+  const used = [11.2, 11.9, 11.4, 12.0, 11.7, 11.5, state.fault ? 9.4 : 11.8];
+  const days = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Today"];
+  const max = 15, h = 190, x0 = 40;
+  let s = "";
+  for (let g = 0; g <= 15; g += 5) {
+    const y = 10 + h - (g / max) * h;
+    s += `<line x1="${x0}" x2="630" y1="${y}" y2="${y}" stroke="#eee"/><text x="${x0 - 8}" y="${y + 4}" font-size="11" text-anchor="end" fill="#8a8f99">${g}</text>`;
+  }
+  days.forEach((d, i) => {
+    const cx = x0 + 20 + i * 84;
+    const hp = (prod[i] / max) * h, hu = (used[i] / max) * h;
+    s += `<rect x="${cx}" y="${10 + h - hp}" width="26" height="${hp}" rx="4" fill="${i === 6 && state.fault ? "#c4342d" : "#d9640f"}"/>`;
+    s += `<rect x="${cx + 30}" y="${10 + h - hu}" width="26" height="${hu}" rx="4" fill="#9aa3b2"/>`;
+    s += `<text x="${cx + 28}" y="${h + 30}" font-size="12" text-anchor="middle" fill="#5b6475">${d}</text>`;
+  });
+  document.getElementById("chart").innerHTML = s;
+}
+
+function renderInstaller() {
+  const list = sites();
+  document.getElementById("sites").innerHTML = list.map(s =>
+    `<tr data-i="${s.i}" class="${s.i === selected ? "sel" : ""}"><td><strong>${s.name}</strong><br><span class="small muted">${s.city}</span></td><td>${s.issue}</td><td><span class="dot ${s.status}"></span>${{ ok: "OK", warn: "Watch", bad: "Urgent" }[s.status]}</td></tr>`).join("");
+  document.querySelectorAll("#sites tr").forEach(tr => tr.onclick = () => { selected = +tr.dataset.i; renderInstaller(); });
+  document.getElementById("iUrgent").textContent = list.filter(s => s.status === "bad").length;
+  document.getElementById("iWatch").textContent = list.filter(s => s.status === "warn").length;
+
+  const col = { ok: "#2f8f5b", warn: "#c98a06", bad: "#c4342d" };
+  let m = `<text x="16" y="24" font-size="13" font-weight="700" fill="#1d2433">Client sites · Benin (schematic)</text>
+    <path d="M150 40 L250 30 L290 60 L275 140 L285 250 L265 275 L160 275 L150 200 L135 120 Z" fill="#f6f3ee" stroke="#d9d3c9"/>`;
+  list.forEach(s => {
+    const r = s.i === selected ? 9 : 6;
+    m += `<circle cx="${s.x}" cy="${s.y}" r="${r}" fill="${col[s.status]}" stroke="#fff" stroke-width="2"/>`;
+    if (s.status !== "ok" || s.i === selected) m += `<text x="${s.x + 12}" y="${s.y + 4}" font-size="11" fill="#1d2433">${s.city}</text>`;
+  });
+  document.getElementById("map").innerHTML = m;
+
+  const s = list.find(x => x.i === selected);
+  const action = s.status === "bad" ? "Bring a replacement panel and check Panel 4 for hot spots or objects on the glass."
+    : s.status === "warn" ? "Schedule a cleaning at the next visit." : "No visit needed.";
+  document.getElementById("siteDetail").innerHTML = `<strong>${s.name} · ${s.city}</strong>
+    <p class="small" style="margin:8px 0">${s.issue}</p>
+    <p class="small muted" style="margin:0 0 8px"><strong>Suggested action:</strong> ${action}</p>
+    <p class="small muted" style="margin:0"><strong>History:</strong> installed 2025 · last visit 4 months ago · 0 open tickets before today</p>`;
+}
+
+function renderTeam() {
+  document.getElementById("tOnline").textContent = "40 / 40";
+  document.getElementById("tAlerts").textContent = state.fault ? "2" : "1";
+  const rows = [["09:15", "Example clinic · Porto-Novo", "Panel 2 output −12% (dust)", "Installer"]];
+  if (state.fault) rows.unshift(
+    ["12:41", "Example pharmacy · Cotonou", "Non-essential loads paused (low forecast)", "Owner"],
+    ["12:40", "Example pharmacy · Cotonou", "Panel 4 output −69%", "Owner (SMS) · Installer"]);
+  document.getElementById("log").innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+}
+
+function render() { renderOwner(); renderInstaller(); renderTeam(); }
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.view));
+});
+document.getElementById("fault").onclick = () => { state.fault = true; selected = 0; render(); };
+document.getElementById("reset").onclick = () => { state.fault = false; render(); };
+render();
+</script>
+</body>
+</html>

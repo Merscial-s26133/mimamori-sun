@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mimamori Sun · Watching over every solar panel</title>
+  <meta name="description" content="Mimamori Sun finds the solar panel that failed before the lights go out. Panel monitoring, load protection and alerts for homes, shops and clinics in West Africa.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23d9640f'/></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">MIMAMORI <span>SUN</span></a>
+    <nav>
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#market">Market</a>
+      <a href="#model">Model</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="btn" href="dashboard/">See the dashboards</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="jp">見守り · mimamori · watching over</p>
+    <h1>Know which solar panel failed,<br>before the lights go out.</h1>
+    <p class="lead">Mimamori is the Japanese idea of quietly watching over someone so they can live without worry. Mimamori Sun does that for every solar panel, so owners don't have to.</p>
+    <div class="actions">
+      <a class="btn" href="dashboard/">Try the dashboard prototype</a>
+      <a class="btn ghost" href="#solution">How it works</a>
+    </div>
+  </div>
+</section>
+
+<section id="purpose">
+  <div class="wrap">
+    <p class="eyebrow">志 · Our kokorozashi</p>
+    <p class="quote">No home, shop or clinic should learn that a panel failed only when the lights go out.</p>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card stat"><div class="num">3 years</div><div>in the field</div></div>
+      <div class="card stat"><div class="num">120+</div><div>solar installations</div></div>
+      <div class="card stat"><div class="num">3 countries</div><div>Benin · Senegal · Rwanda</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>Solar only helps when it works</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card stat"><div class="num">~2 / week</div><div>panel faults across 100+ installations (about 104 a year)</div></div>
+      <div class="card stat"><div class="num">3–15 days</div><div>before a fault is found</div></div>
+      <div class="card stat"><div class="num">Lights out</div><div>owners find out only when the battery fails</div></div>
+      <div class="card stat"><div class="num">140–200%</div><div>late repair cost. $2.5–6.1k of avoidable repair cost (≈ ¥0.4–1.0M)</div></div>
+    </div>
+    <div class="card case" style="margin-top:18px">
+      <h3>A real case from the field</h3>
+      <p style="margin:0">A plastic bag left on a panel created a hot spot. The panel burned and had to be replaced. Panel-level monitoring would have flagged it early.</p>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <p class="eyebrow">The solution</p>
+    <h2>Three gaps, three answers</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card">
+        <span class="tag">見守る · Watch</span>
+        <h3>Panel Hub</h3>
+        <p class="muted small">Gap: faults are invisible until the outage.</p>
+        <p>Measures every panel and finds the one that failed.</p>
+      </div>
+      <div class="card">
+        <span class="tag">守る · Protect</span>
+        <h3>Load Manager</h3>
+        <p class="muted small">Gap: when power drops, cold goods and care equipment suffer first.</p>
+        <p>Forecasts production and keeps essential loads on, even offline.</p>
+      </div>
+      <div class="card">
+        <span class="tag">知らせる · Alert</span>
+        <h3>Cloud alerts</h3>
+        <p class="muted small">Gap: installers diagnose on site and after-sales is weak.</p>
+        <p>Owner and installer see the fault before the outage.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">How it works</h3>
+    <div class="flow">
+      <div class="node">Solar panels</div>
+      <div class="link">DC</div>
+      <div class="node">Panel Hub</div>
+      <div class="link">ESP-NOW</div>
+      <div class="node">Load Manager</div>
+      <div class="link">2G</div>
+      <div class="node">Cloud + weather forecast</div>
+      <div class="link">SMS · Web</div>
+      <div class="node">Owner · Installer</div>
+    </div>
+
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card">
+        <h3>Panel Hub</h3>
+        <ul class="clean">
+          <li>Measures every panel</li>
+          <li>Fits standard MC4 connectors, with protection parts</li>
+          <li>Talks to the Load Manager over ESP-NOW</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Load Manager</h3>
+        <ul class="clean">
+          <li>Forecasts production from weather data</li>
+          <li>Keeps essentials on, sheds the rest</li>
+          <li>Works offline, reports over 2G</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:14px">Built with an ESP32 module, ESP-NOW local radio, MC4 connectors with protection, a 2G link, a cloud service and weather data.</p>
+  </div>
+</section>
+
+<section id="dashboards">
+  <div class="wrap">
+    <p class="eyebrow">One fault, three views</p>
+    <h2>Each user sees what they act on</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><span class="tag">Phone · SMS</span><h3>Owner</h3><p>Health of each panel, a fault alert naming the panel to check, and which appliances stay on when power drops.</p></div>
+      <div class="card"><span class="tag">Web</span><h3>Installer</h3><p>All client sites in one view, the failing panel located before the visit, interventions ranked by urgency.</p></div>
+      <div class="card"><span class="tag">Internal console</span><h3>Mimamori Sun team</h3><p>Status and uptime of every system, subscriptions, installer shares and forecast accuracy.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn" href="dashboard/">Open the interactive prototype</a></p>
+  </div>
+</section>
+
+<section id="market">
+  <div class="wrap">
+    <p class="eyebrow">Why West Africa, why now</p>
+    <h2>More solar on weak grids, paid by mobile money</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card stat"><div class="num">88%</div><div>of firms in Benin had power outages last year</div><div class="src">World Bank Enterprise Survey, 2024</div></div>
+      <div class="card stat"><div class="num">13–18%</div><div>of rural Benin has electricity, far below cities</div><div class="src">World Bank / Mongabay, 2020–24</div></div>
+      <div class="card stat"><div class="num">+60%</div><div>Africa solar panel imports, year to June 2025</div><div class="src">Ember, Aug 2025</div></div>
+      <div class="card stat"><div class="num">+26%</div><div>West Africa solar kit sales in 2025</div><div class="src">GOGLA, June 2026</div></div>
+      <div class="card stat"><div class="num">$498bn</div><div>mobile money in West Africa in 2025, 517M accounts</div><div class="src">GSMA, 2026</div></div>
+      <div class="card stat"><div class="num">US$5.5bn</div><div>Japan programme at TICAD 9 for startup co-creation</div><div class="src">Japan Africa Co-Creation, Aug 2025</div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card">
+        <h3>Who we serve</h3>
+        <p><strong>First:</strong> small businesses, such as shops, clinics and pharmacies.</p>
+        <p style="margin:0"><strong>Next:</strong> institutions, such as hospitals, schools and offices.</p>
+      </div>
+      <div class="card">
+        <h3>How we reach them</h3>
+        <ul class="clean">
+          <li>Bundled with solar kits by installers</li>
+          <li>Pilot: first 3 months free</li>
+          <li>Priced per installation, not per project</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <p class="eyebrow">Business model</p>
+    <h2>Hardware once, service monthly</h2>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card">
+        <h3>One system, year 1</h3>
+        <div class="money-row"><span>Hardware (once)</span><span>¥18,500 · $116</span></div>
+        <div class="money-row"><span>Subscription, 12 × ¥1,300</span><span>¥15,600</span></div>
+        <div class="money-row"><span>Revenue</span><span>¥34,300 · $215</span></div>
+        <div class="money-row"><span>Direct cost (device pair, 12 months of cloud and support)</span><span>¥9,800</span></div>
+        <div class="money-row"><span>Margin</span><span>¥24,600 · $153</span></div>
+        <p class="muted small" style="margin-top:12px">Before personnel, assembly, duties, certification, warranty and acquisition (about ¥4,000).</p>
+      </div>
+      <div class="card">
+        <h3>Planning case, year 3</h3>
+        <div class="grid g3" style="margin-top:12px">
+          <div class="stat"><div class="num">590</div><div class="small">active subscriptions</div></div>
+          <div class="stat"><div class="num">¥13.6M</div><div class="small">revenue ($84.8k)</div></div>
+          <div class="stat"><div class="num">~71%</div><div class="small">gross margin</div></div>
+        </div>
+        <p class="muted small" style="margin-top:16px">40 systems in year 1, 150 in year 2, 400 in year 3. Installers keep a 10% share of revenue. Later: opt-in anonymized data, not counted in these figures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <p class="eyebrow">12-month roadmap</p>
+    <h2>From prototype to a 10-system pilot</h2>
+    <div class="timeline">
+      <div class="step"><div class="when">Dec 2026</div><div>Meet Kyoto prototyping firms</div></div>
+      <div class="step"><div class="when">Jan–Feb 2027</div><div>Bench-test the Panel Hub</div></div>
+      <div class="step"><div class="when">Mar–Apr 2027</div><div>Field tests 1 and 2</div></div>
+      <div class="step"><div class="when">May–Jul 2027</div><div>Build the forecast model</div></div>
+      <div class="step"><div class="when">Aug–Sep 2027</div><div>10-system pilot with installers we know: hardware at cost, 3 months free</div></div>
+      <div class="step"><div class="when">Oct 2027</div><div>Review and establish the company</div></div>
+    </div>
+
+    <h3 style="margin-top:44px">Top risks and how we cover them</h3>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3>Hidden costs</h3><p class="small muted">Get supplier and assembly quotes; price-test in the pilot.</p></div>
+      <div class="card"><h3>Detection accuracy</h3><p class="small muted">Bench test, then two field tests before the pilot.</p></div>
+      <div class="card"><h3>Weak connectivity</h3><p class="small muted">Local ESP-NOW link; the Load Manager works offline.</p></div>
+      <div class="card"><h3>Installer adoption</h3><p class="small muted">Start with installers we know; 10% revenue share.</p></div>
+      <div class="card"><h3>Affordability</h3><p class="small muted">3 months free; measure willingness to pay.</p></div>
+      <div class="card"><h3>Electrical safety</h3><p class="small muted">Safety mentor, protected MC4 parts, certification path.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <p class="eyebrow">Team</p>
+    <h2>Who we are, and what we ask</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><h3>Merscial Raymond</h3><p class="tag">Product · Hardware</p><p class="small">Circuit design, ESP32 firmware, field tests. 120+ installations.</p></div>
+      <div class="card"><h3>Joel Assiakwa</h3><p class="tag">Software · Cloud</p><p class="small">Dashboard, data pipeline, forecast model.</p></div>
+      <div class="card"><h3>Ntshiuwa Lenyehelo</h3><p class="tag">Management · Entrepreneurship</p><p class="small">Installer partnerships, pricing, pilot planning.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>What we ask</h3>
+      <ul class="clean">
+        <li>An electrical-safety mentor</li>
+        <li>Supplier and assembly quotes</li>
+        <li>Introductions to prototyping firms</li>
+        <li>Pilot funding</li>
+      </ul>
+      <p class="muted small" style="margin-bottom:0">Kyoto as our R&amp;D and prototype base. Benin as our field, with installers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="goal" style="border-bottom:0">
+  <div class="wrap">
+    <p class="eyebrow">Our 2030 goal, in Benin and Senegal</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card stat"><div class="num">1,200+</div><div>units per country</div></div>
+      <div class="card stat"><div class="num">150</div><div>local jobs</div></div>
+      <div class="card stat"><div class="num">Open</div><div>consented, anonymized data for energy planning</div></div>
+    </div>
+    <p class="quote" style="margin-top:36px">Watching over every panel: no home, shop or clinic should learn that a panel failed only when the lights go out.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Mimamori Sun · KIEC 2026 · Kobe Institute of Computing</p>
+    <p class="small">Figures come from the team's field experience and the public sources cited. Financials are a planning case, before overheads. Yen conversion at about ¥160 per US dollar.</p>
+  </div>
+</footer>
+
+</body>
+</html>
